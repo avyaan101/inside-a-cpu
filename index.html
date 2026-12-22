@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#eeeae1">
+  <title>Inside the CPU — CHIPLAB Explorable</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}
+  </script>
+</head>
+<body>
+  <div class="topline"></div>
+  <header class="site-header">
+    <a class="wordmark" href="#top">CHIP<span>LAB</span><i> / 001</i></a>
+    <nav><a href="#anatomy">ANATOMY</a><a href="#cycle">INSTRUCTION CYCLE</a><a href="#lab">CPU LAB</a><a href="#quiz">CHECK YOURSELF</a></nav>
+    <div class="live"><b></b> INTERACTIVE EXPLORABLE</div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="kicker"><span>FIELD NOTES 001</span><span>COMPUTER ARCHITECTURE</span></div>
+        <h1>INSIDE<br>THE <em>CPU.</em></h1>
+        <p class="hero-lede">A processor can perform billions of tiny operations every second. Take it apart, follow an instruction, and run a calculation yourself.</p>
+        <a class="primary-link" href="#anatomy">OPEN THE PROCESSOR <span>↘</span></a>
+        <div class="hero-foot"><span>01 — EXPLORE</span><span>02 — EXPERIMENT</span><span>03 — UNDERSTAND</span></div>
+      </div>
+      <div class="hero-art">
+        <div class="art-stamp">CPU / DIE VIEW<br>SIMULATION 01</div>
+        <div class="chip-illustration" aria-label="Illustration of a computer processor">
+          <div class="chip-pins"></div><div class="chip-body"><div class="chip-inner"><span>μ</span><b>CPU</b><small>PROCESSING UNIT</small><i></i></div></div>
+          <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+          <div class="art-coordinate">X 04.82 / Y 09.16</div>
+        </div>
+        <div class="hero-caption"><span>FIG. 01</span> THE CENTRAL PROCESSING UNIT</div>
+      </div>
+    </section>
+
+    <section class="section anatomy" id="anatomy">
+      <div class="section-head">
+        <div><div class="section-index">01 / COMPONENTS</div><h2>Meet the processor.</h2></div>
+        <p class="section-intro">A CPU is made of several specialised parts working together. Select a highlighted component to inspect its job.</p>
+      </div>
+      <div class="anatomy-grid">
+        <div class="model-frame">
+          <div class="frame-top"><span>INTERACTIVE MODEL / 3D</span><span>DRAG TO ROTATE · SCROLL TO ZOOM</span></div>
+          <div id="cpu-view"><div class="model-fallback"><div class="fallback-chip"><span>CPU</span><small>SELECT A COMPONENT →</small></div></div></div>
+          <div class="model-legend"><span><i class="dot orange"></i> SELECTABLE MODULE</span><span><i class="dot cream"></i> PROCESSOR PACKAGE</span></div>
+        </div>
+        <aside class="inspect-panel">
+          <div class="panel-top"><span>COMPONENT INSPECTOR</span><span id="componentNo">00</span></div>
+          <div class="inspect-icon" id="componentIcon">▦</div>
+          <div class="micro-label">SELECTED COMPONENT</div>
+          <h3 id="componentTitle">The CPU</h3>
+          <p id="componentDescription">The Central Processing Unit executes instructions and coordinates the computer's work. Choose a module in the model to learn how the pieces fit together.</p>
+          <div class="spec-row"><span>MAIN ROLE</span><b id="componentRole">PROCESS & CONTROL</b></div>
+          <div class="spec-row"><span>WORKS WITH</span><b id="componentPartner">MEMORY + INPUT/OUTPUT</b></div>
+          <div class="inspector-note"><span>ENGINEERING NOTE</span><p id="componentNote">Modern processors contain billions of tiny transistors arranged into circuits.</p></div>
+        </aside>
+      </div>
+      <div class="component-tabs" id="componentTabs">
+        <button class="selected" data-component="cpu">CPU overview</button>
+        <button data-component="alu">ALU</button><button data-component="control">Control unit</button><button data-component="registers">Registers</button><button data-component="cache">Cache</button>
+      </div>
+    </section>
+
+    <section class="section cycle" id="cycle">
+      <div class="section-head">
+        <div><div class="section-index">02 / THE INSTRUCTION CYCLE</div><h2>One instruction.<br><em>Four stages.</em></h2></div>
+        <p class="section-intro">The CPU repeatedly fetches instructions, decodes what they mean, executes them, and stores the result. Step through a simplified example.</p>
+      </div>
+      <div class="cycle-board">
+        <div class="cycle-steps">
+          <button class="cycle-step active" data-stage="0"><span>01</span><b>FETCH</b><small>Get the instruction</small><i>↘</i></button>
+          <button class="cycle-step" data-stage="1"><span>02</span><b>DECODE</b><small>Interpret the command</small><i>↘</i></button>
+          <button class="cycle-step" data-stage="2"><span>03</span><b>EXECUTE</b><small>Perform the operation</small><i>↘</i></button>
+          <button class="cycle-step" data-stage="3"><span>04</span><b>STORE</b><small>Keep the result</small><i>↘</i></button>
+        </div>
+        <div class="cycle-detail">
+          <div class="cycle-detail-top"><span id="stageCounter">STAGE 01 / 04</span><span class="cycle-live"><b></b> CYCLE SIMULATION</span></div>
+          <div class="cycle-main"><div><div class="micro-label">WHAT IS HAPPENING?</div><h3 id="stageTitle">Fetch</h3><p id="stageDescription">The Program Counter (PC) holds the address of the next instruction. The CPU uses that address to retrieve the instruction from memory.</p></div>
+            <div class="data-flow"><div class="flow-label">INSTRUCTION IN PROGRESS</div><div class="flow-chip" id="flowChip">LOAD A, 5</div><div class="flow-arrow">↓</div><div class="flow-destination" id="flowDestination">MEMORY → CPU</div></div>
+          </div>
+          <div class="cycle-bottom"><div class="progress-track"><span id="cycleProgress"></span></div><button class="dark-button" id="nextStage">NEXT STAGE <b>→</b></button></div>
+        </div>
+      </div>
+      <p class="fine-print">This is a teaching model of the basic instruction cycle. Real CPUs use more complex pipelines and can overlap stages.</p>
+    </section>
+
+    <section class="section lab" id="lab">
+      <div class="section-head">
+        <div><div class="section-index">03 / HANDS-ON LAB</div><h2>Give the ALU<br><em>something to do.</em></h2></div>
+        <p class="section-intro">The Arithmetic Logic Unit handles calculations and logical comparisons. Enter two values and watch a simplified operation run.</p>
+      </div>
+      <div class="lab-board">
+        <div class="lab-inputs">
+          <div class="micro-label">INPUT REGISTERS</div>
+          <div class="number-entry"><label for="inputA">REGISTER A</label><input id="inputA" type="number" value="12" min="-999999" max="999999"></div>
+          <div class="operator">+</div>
+          <div class="number-entry"><label for="inputB">REGISTER B</label><input id="inputB" type="number" value="8" min="-999999" max="999999"></div>
+          <div class="operation-select"><label for="operation">OPERATION</label><select id="operation"><option value="add">ADD  (A + B)</option><option value="subtract">SUBTRACT  (A − B)</option><option value="multiply">MULTIPLY  (A × B)</option><option value="and">BITWISE AND  (A & B)</option><option value="or">BITWISE OR  (A | B)</option></select></div>
+          <button class="run-button" id="runCpu">RUN INSTRUCTION <span>↗</span></button>
+        </div>
+        <div class="lab-output">
+          <div class="output-head"><span>ALU / OUTPUT REGISTER</span><span id="aluStatus">IDLE</span></div>
+          <div class="binary-line"><span>INPUT A</span><b id="binaryA">00001100</b></div>
+          <div class="binary-line"><span>INPUT B</span><b id="binaryB">00001000</b></div>
+          <div class="output-divider"></div>
+          <div class="result-label">RESULT</div><div class="result-number" id="result">—</div>
+          <div class="result-binary" id="resultBinary">WAITING FOR INSTRUCTION</div>
+          <div class="output-explanation" id="outputExplanation">Press “Run instruction” to send the values to the ALU.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section quiz" id="quiz">
+      <div class="section-head">
+        <div><div class="section-index">04 / KNOWLEDGE CHECK</div><h2>Check your<br><em>understanding.</em></h2></div>
+        <p class="section-intro">Five questions. Instant feedback. Explanations included. See how much of the processor you can remember.</p>
+      </div>
+      <div class="quiz-card">
+        <div class="quiz-top"><span id="quizProgressText">QUESTION 01 / 05</span><span id="quizScore">SCORE 0</span></div>
+        <div class="quiz-progress"><span id="quizProgressBar"></span></div>
+        <div class="quiz-content"><div class="micro-label">SELECT ONE ANSWER</div><h3 id="questionText">What does CPU stand for?</h3><div id="answerOptions" class="answer-options"></div><div id="quizFeedback" class="quiz-feedback" aria-live="polite"></div><div class="quiz-actions"><button class="dark-button" id="nextQuestion" disabled>CHECK ANSWER</button></div></div>
+      </div>
+    </section>
+
+    <section class="glossary">
+      <div class="section-index">FIELD GUIDE / QUICK REFERENCE</div><h2>Words worth knowing.</h2>
+      <div class="glossary-grid">
+        <article><b>TRANSISTOR</b><p>A tiny electronic switch that helps represent and process binary information.</p></article>
+        <article><b>BIT</b><p>A single binary digit: either 0 or 1.</p></article>
+        <article><b>CLOCK</b><p>A timing signal that helps coordinate operations inside a processor.</p></article>
+        <article><b>REGISTER</b><p>A very small, very fast storage location inside the CPU.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer><a class="wordmark" href="#top">CHIP<span>LAB</span><i> / 001</i></a><p>TAKE IT APART. FOLLOW THE SIGNAL. UNDERSTAND THE MACHINE.</p><span>AN INTERACTIVE COMPUTER SCIENCE EXPLORABLE</span></footer>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
